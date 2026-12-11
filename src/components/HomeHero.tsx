@@ -61,8 +61,8 @@ function FounderIntro() {
         <div className="min-w-0">
           <p className="text-xs font-semibold tracking-[0.2em] text-gold-600 uppercase sm:text-sm">Meet your advisor</p>
           <h2 id="founder-heading" className="mt-1 text-3xl leading-tight font-bold text-forest-800 lg:text-[clamp(1.6rem,4.2vh,2.5rem)]">{founder.name}</h2>
-          <p className="mt-1 text-ink/75">{founder.role} · AMFI {site.arn}</p>
-          <dl className="mt-5 grid gap-4 sm:grid-cols-3 sm:gap-6 lg:mt-[clamp(0.9rem,2.6vh,1.75rem)]">
+          <p className="mt-1 text-ink/75">{founder.role} · <span className="whitespace-nowrap">AMFI {site.arn}</span></p>
+          <dl className="mt-5 grid gap-4 sm:grid-cols-3 sm:gap-6 lg:grid-cols-[auto_auto_auto] lg:justify-start lg:gap-8 lg:mt-[clamp(0.9rem,2.6vh,1.75rem)]">
             {founderFacts.map(([fact, detail]) => (
               <div key={fact} className="border-l-2 border-gold-500 pl-4">
                 <dt className="font-bold text-forest-800">{fact}</dt>
