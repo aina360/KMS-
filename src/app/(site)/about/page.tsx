@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import AdvisorTabs from "@/components/AdvisorTabs";
+import FounderQuote from "@/components/FounderQuote";
 import { PurposeCards, TeamSection, WhatWeDo } from "@/components/AboutSections";
 import { Testimonials, WhyUs } from "@/components/sections";
 import { PageHero } from "@/components/ui";
@@ -37,6 +38,8 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      <FounderQuote />
     </>
   );
 }

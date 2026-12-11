@@ -61,7 +61,7 @@ export default function AdvisorTabs() {
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-5">
         <div className="lg:col-span-2">
           <div className="group relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-3xl shadow-xl ring-4 ring-white">
-            <Image src="/images/founder.png" alt="Krishna Prasad Singh, Founder & Managing Partner of KPS Prime Wealth" fill priority sizes="(min-width:1024px) 40vw, 90vw" className="object-cover object-[center_20%] transition duration-700 group-hover:scale-105" />
+            <Image src="/images/founder-photo.jpg" alt="Krishna Prasad Singh, Founder & Managing Partner of KPS Prime Wealth" fill priority sizes="(min-width:1024px) 40vw, 90vw" className="object-cover object-[center_20%] transition duration-700 group-hover:scale-105" />
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#1f2328]/90 to-transparent p-6 pt-20 text-white">
               <p className="text-xl font-bold">Krishna Prasad Singh</p>
               <p className="text-sm text-white/80">Founder & Managing Partner</p>

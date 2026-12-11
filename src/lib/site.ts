@@ -22,6 +22,15 @@ export const site = {
   ],
 };
 
+export const founder = {
+  name: "Krishna Prasad Singh",
+  role: "Founder & Managing Partner",
+  photo: "/images/founder-photo.jpg",
+  experience: "20+ years of experience",
+  // TODO: draft based on his bio – Krishna must approve or replace this before launch, as it is shown as his own words
+  quote: "Building wealth is not about chasing the market. It is about a plan that fits your life, complete transparency, and a relationship you can trust. My commitment is to help every family move towards their goals with clarity and confidence.",
+};
+
 export const waLink = (msg = "Hello KPS Prime Wealth, I would like to book a free consultation.") =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(msg)}`;
 
