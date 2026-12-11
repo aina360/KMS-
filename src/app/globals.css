@@ -1,26 +1,111 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-forest-50: #f5f0e4;
+  --color-forest-100: #ebe4d3;
+  --color-forest-700: #3a4048;
+  --color-forest-800: #1f2328;
+  --color-forest-900: #14171a;
+  --color-gold-300: #e3c77f;
+  --color-gold-500: #c9a24a;
+  --color-gold-600: #8a6a22;
+  --color-cream: #faf7f0;
+  --color-ink: #2a2f35;
+  --font-sans: var(--font-inter);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-inter), Inter, "Nirmala UI", "Segoe UI", system-ui, sans-serif;
+  /* Same Inter stylistic sets as ainatech.in: single-storey "a"-style alternates (cv11) and ss03 */
+  font-feature-settings: "cv11", "ss03";
 }
+
+h1, h2, h3 {
+  letter-spacing: -0.02em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold-600);
+  outline-offset: 2px;
+}
+
+/* Sliding testimonials */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 55s linear infinite;
+}
+.marquee-reverse {
+  animation-direction: reverse;
+}
+.marquee-mask:hover .marquee-track {
+  animation-play-state: paused;
+}
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+  .marquee-mask { overflow-x: auto; }
+}
+
+/* Calculator sliders (FundsIndia-style) */
+.kps-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  width: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(to right, #1f2328 var(--p, 0%), #ddd5c3 var(--p, 0%));
+  outline: none;
+}
+.kps-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 22px; width: 22px; border-radius: 50%;
+  background: #fff; border: 3px solid #c9a24a; cursor: pointer;
+  box-shadow: 0 1px 4px rgba(31, 35, 40, 0.35);
+}
+.kps-range::-moz-range-thumb {
+  height: 18px; width: 18px; border-radius: 50%;
+  background: #fff; border: 3px solid #c9a24a; cursor: pointer;
+}
+
+/* Login growth illustration */
+@keyframes rise {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes draw {
+  from { stroke-dashoffset: 520; }
+  to { stroke-dashoffset: 0; }
+}
+.bar-rise {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: rise 1.1s cubic-bezier(.2,.8,.2,1) both;
+}
+.line-draw {
+  stroke-dasharray: 520;
+  animation: draw 1.8s ease-out 0.5s both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar-rise, .line-draw { animation: none; }
+}
+
+/* Scroll reveal */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.float-a { animation: float 6s ease-in-out infinite; }
+.float-b { animation: float 7s ease-in-out -2s infinite; }
+@media (prefers-reduced-motion: reduce) { .float-a, .float-b { animation: none; } }
