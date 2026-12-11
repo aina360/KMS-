@@ -1,4 +1,5 @@
 import { site, waLink } from "@/lib/site";
+import FundsIndiaPartner from "./FundsIndiaPartner";
 
 export default function TopBar() {
   return (
@@ -14,14 +15,17 @@ export default function TopBar() {
             {site.email}
           </a>
         </div>
-        <a
-          href={waLink()}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="rounded-full bg-gold-500 px-4 py-1.5 font-semibold text-forest-900 transition hover:bg-[#d9b866]"
-        >
-          Book Free Consultation
-        </a>
+        <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:gap-5">
+          <FundsIndiaPartner compact />
+          <a
+            href={waLink()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full bg-gold-500 px-3 py-1.5 text-xs font-semibold whitespace-nowrap text-forest-900 transition hover:bg-[#d9b866] max-[359px]:px-2 max-[359px]:text-[11px] sm:px-4 sm:text-sm"
+          >
+            Book Free Consultation
+          </a>
+        </div>
       </div>
     </div>
   );

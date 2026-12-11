@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { disclaimer, nav, site } from "@/lib/site";
 import { calculatorList } from "@/lib/calculators";
+import FundsIndiaPartner from "./FundsIndiaPartner";
 import Logo from "./Logo";
 
 const products = [
@@ -54,7 +54,7 @@ export default function Footer() {
             <p className="mt-3 max-w-xs leading-relaxed text-ink/70">
               KPS Prime Wealth is a trusted financial services firm in Kolkata offering mutual funds, bonds, PMS, AIF, insurance and income tax solutions tailored to your goals. Led by Krishna Prasad Singh, with 20+ years of experience.
             </p>
-            <p className="mt-3 font-medium text-gold-300">AMFI Registered MFD · {site.arn}</p>
+            <p className="mt-3 font-medium text-gold-600">AMFI Registered MFD · {site.arn}</p>
           </div>
           <div className="md:col-span-2 md:grid md:grid-cols-2 md:gap-8">
             <div>
@@ -84,12 +84,7 @@ export default function Footer() {
           <div className="flex flex-wrap items-center gap-5">
             <Logo className="h-20 w-auto rounded-xl" />
             <span aria-hidden className="hidden h-8 w-px bg-black/15 sm:block" />
-            <div className="flex items-center gap-3">
-              <span className="text-xs tracking-wide text-ink/55 uppercase">Powered by</span>
-              <a href="https://www.fundsindia.com/" target="_blank" rel="noopener noreferrer" className="rounded-lg bg-white px-3 py-1.5" aria-label="FundsIndia">
-                <Image src="/fundsindia-logo.svg" alt="FundsIndia" width={160} height={35} className="h-7 w-auto" />
-              </a>
-            </div>
+            <FundsIndiaPartner className="rounded-lg bg-white px-4 py-2" />
           </div>
           <ul className="flex gap-3">
             {site.social.map((s) => (
